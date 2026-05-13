@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Visual Resume</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 0;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: #2d2d2d;
+        color: #111111;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 6.9pt;
+        line-height: 1.12;
+      }
+
+      .page {
+        width: 210mm;
+        min-height: 297mm;
+        margin: 24px auto;
+        display: grid;
+        grid-template-columns: 62mm 1fr;
+        grid-template-rows: auto 1fr;
+        background: #ffffff;
+        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+        overflow: hidden;
+      }
+
+      .resume-header {
+        grid-column: 1 / -1;
+        padding: 8mm 9mm 2.5mm;
+        border-bottom: 1px solid #bfc1c5;
+      }
+
+      .sidebar {
+        background: #ffffff;
+        color: #111111;
+        padding: 2mm 5mm 6mm 8mm;
+        border-right: 1px solid #c9cbd0;
+      }
+
+      .main {
+        padding: 2mm 8mm 6mm 6mm;
+      }
+
+      .name {
+        margin: 0;
+        color: #2a176d;
+        font-size: 23pt;
+        font-weight: 400;
+        line-height: 1.05;
+        letter-spacing: 0;
+      }
+
+      .role {
+        display: none;
+      }
+
+      .contact {
+        margin: 0 0 2mm;
+        padding: 0;
+        list-style: none;
+        border-bottom: 1px solid #c9cbd0;
+        padding-bottom: 1.8mm;
+      }
+
+      .contact li {
+        display: flex;
+        align-items: center;
+        gap: 2.4mm;
+        margin: 0 0 0.8mm;
+        color: #333333;
+        overflow-wrap: anywhere;
+      }
+
+      .contact-icon {
+        width: 2.8mm;
+        height: 2.8mm;
+        flex: 0 0 2.8mm;
+        color: #a8a8a8;
+      }
+
+      .label {
+        display: none;
+        color: #7a7a7a;
+        font-size: 6.5pt;
+        font-weight: 700;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+      }
+
+      .sidebar-section {
+        margin-top: 2mm;
+        border-bottom: 1px solid #c9cbd0;
+        padding-bottom: 2mm;
+      }
+
+      .sidebar-section:last-child {
+        border-bottom: 0;
+      }
+
+      .sidebar-title,
+      .section-title {
+        margin: 0 0 1.5mm;
+        color: #2a176d;
+        font-size: 9.4pt;
+        font-weight: 800;
+        letter-spacing: 0.3px;
+        text-transform: uppercase;
+      }
+
+      .sidebar-title {
+        border-bottom: 1.5px solid #2a176d;
+        padding-bottom: 0.7mm;
+      }
+
+      .summary {
+        margin: 0;
+        color: #111111;
+      }
+
+      .skill-group {
+        margin: 0 0 1.3mm;
+      }
+
+      .skill-group h3 {
+        margin: 0 0 0.7mm;
+        color: #111111;
+        font-size: 7.5pt;
+        font-weight: 400;
+        letter-spacing: 0;
+        text-transform: none;
+      }
+
+      .skill-group p {
+        margin: 0;
+        color: #111111;
+        border-top: 1.6mm solid #2a176d;
+        padding-top: 0.8mm;
+      }
+
+      .cert-list {
+        margin: 0;
+        padding-left: 4.2mm;
+        color: #111111;
+      }
+
+      .cert-list li {
+        margin-bottom: 0.7mm;
+      }
+
+      .section {
+        margin-bottom: 2mm;
+      }
+
+      .section-title {
+        color: #2a176d;
+        display: block;
+        border-bottom: 1.5px solid #2a176d;
+        padding-bottom: 0.7mm;
+      }
+
+      .section-title::after {
+        content: none;
+      }
+
+      .highlight-list,
+      .job ul,
+      .education-row ul {
+        margin: 0;
+        padding-left: 4.2mm;
+      }
+
+      .highlight-list li,
+      .job li,
+      .education-row li {
+        margin-bottom: 0.45mm;
+      }
+
+      .timeline {
+        display: grid;
+        gap: 1mm;
+      }
+
+      .job {
+        display: grid;
+        grid-template-columns: 22mm minmax(0, 1fr);
+        column-gap: 3mm;
+        row-gap: 0.3mm;
+        align-items: start;
+      }
+
+      .job-header {
+        display: contents;
+      }
+
+      .dates {
+        color: #111111;
+        font-size: 7.2pt;
+        font-weight: 400;
+        letter-spacing: 0;
+        text-transform: none;
+      }
+
+      .job-title {
+        margin: 0;
+        color: #2a176d;
+        font-size: 7.8pt;
+        font-weight: 800;
+      }
+
+      .company {
+        color: #111111;
+        font-weight: 400;
+      }
+
+      .job ul {
+        grid-column: 2;
+      }
+
+      .job ul::before {
+        content: "Duties";
+        display: block;
+        margin: 0 0 0.5mm -4.2mm;
+        color: #111111;
+        font-size: 6.8pt;
+        font-weight: 800;
+        text-decoration: underline;
+      }
+
+      .education-row {
+        display: grid;
+        grid-template-columns: 27mm 1fr;
+        gap: 5mm;
+        margin-bottom: 1.5mm;
+      }
+
+      .degree {
+        margin: 0;
+        color: #2a176d;
+        font-weight: 800;
+      }
+
+      .school {
+        margin: 0;
+        color: #111111;
+      }
+
+      .education-row ul {
+        margin-top: 0.8mm;
+      }
+
+      .sidebar .education-row {
+        display: block;
+        margin-bottom: 1.4mm;
+      }
+
+      .sidebar .education-row .dates {
+        margin-bottom: 0.6mm;
+      }
+
+      @media print {
+        body {
+          background: #ffffff;
+        }
+
+        .page {
+          margin: 0;
+          box-shadow: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <article class="page">
+      <header class="resume-header">
+        <h1 class="name">Lovina Dmello</h1>
+      </header>
+
+      <aside class="sidebar">
+        <ul class="contact">
+          <li>
+            <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" d="M12 2C8.14 2 5 5.14 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.86-3.14-7-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5Z" />
+            </svg>
+            <span><span class="label">Location</span>California</span>
+          </li>
+          <li>
+            <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.15 6.59 6.59l2.2-2.2c.3-.3.73-.4 1.12-.27 1.23.41 2.55.63 3.91.63.62 0 1.06.45 1.06 1.06V20c0 .62-.44 1-1.06 1C10.8 21 3 13.2 3 3.56 3 2.94 3.44 2.5 4.06 2.5h3.4c.62 0 1.06.44 1.06 1.06 0 1.36.22 2.68.63 3.91.13.39.03.82-.27 1.12l-2.26 2.2Z" />
+            </svg>
+            <span><span class="label">Phone</span>7062485089</span>
+          </li>
+          <li>
+            <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2Zm8 9 8-5V6l-8 5-8-5v2l8 5Z" />
+            </svg>
+            <span><span class="label">Email</span>loviroya0102@gmail.com</span>
+          </li>
+        </ul>
+
+        <section class="sidebar-section">
+          <h2 class="sidebar-title">Summary</h2>
+          <p class="summary">
+            Detail-oriented Software Developer with over 8 years of progressive
+            experience in both coding and testing. Extensive programming
+            expertise in C/C++, Java, Python, PL/SQL, and Shell Scripting, and
+            adept in developing, designing, integrating, testing, and
+            troubleshooting software systems. Proven track record of working with
+            distributed databases, including MySQL, Oracle, SQL Server, DynamoDB,
+            and Cassandra. Skilled in setting up CI/CD pipelines, automating
+            processes using Terraform and Jenkins, and developing web
+            applications using Python Django, HTML, CSS, and ReactJS. Certified
+            Oracle specialist with a strong background in cloud infrastructure
+            and application migration. Highly collaborative, with a focus on
+            delivering user-centric solutions and continuously learning new
+            technologies.
+          </p>
+        </section>
+
+        <section class="sidebar-section">
+          <h2 class="sidebar-title">Skills</h2>
+
+          <div class="skill-group">
+            <h3>Deep Learning Infrastructure</h3>
+            <p>TensorRT, Deep Learning Libraries, GPU software infrastructure, model validation workflows</p>
+          </div>
+
+          <div class="skill-group">
+            <h3>AI/ML Systems</h3>
+            <p>MLOps, LLMOps, AI/ML security, adversarial machine learning, agentic AI systems</p>
+          </div>
+
+          <div class="skill-group">
+            <h3>Infrastructure and CI/CD</h3>
+            <p>CI/CD, build automation, release validation, developer workflows, Linux, Docker, Kubernetes, Jenkins, Terraform</p>
+          </div>
+
+          <div class="skill-group">
+            <h3>Programming</h3>
+            <p>C/C++, Python, Java, PL/SQL, Shell Scripting</p>
+          </div>
+
+          <div class="skill-group">
+            <h3>Databases</h3>
+            <p>MySQL, Oracle, SQL Server, DynamoDB, Cassandra</p>
+          </div>
+
+          <div class="skill-group">
+            <h3>Tools</h3>
+            <p>Git, Maven, JUnit, Eclipse, MS Visual Studio, Scikit-Learn</p>
+          </div>
+        </section>
+
+        <section class="sidebar-section">
+          <h2 class="sidebar-title">Awards and Accomplishments</h2>
+          <ul class="cert-list">
+            <li>Oracle Autonomous Database Cloud 2019 Certified Specialist.</li>
+            <li>Oracle Cloud Infrastructure 2018 Certified Architect Associate.</li>
+            <li>Oracle Cloud Platform Application Integration 2018 Certified Associate.</li>
+            <li>Oracle Certified Java Programmer, September 05 2014.</li>
+          </ul>
+        </section>
+      </aside>
+
+      <main class="main">
+        <section class="section">
+          <h2 class="section-title">Work Experience</h2>
+          <div class="timeline">
+
+            <article class="job">
+              <div class="job-header">
+                <div class="dates">2025 - Present</div>
+                <div>
+                  <h3 class="job-title">Senior infrastructure software engineer</h3>
+                  <div class="company">Nvidia</div>
+                </div>
+              </div>
+              <ul>
+                <li>Supported infrastructure, CI/CD, and developer workflows for TensorRT-related repositories and sub-repositories.</li>
+                <li>Developed and enhanced internal features that improved developer productivity, validation coverage, and integration workflows for GPU software teams.</li>
+                <li>Investigated build, test, and integration failures across large C++/Python codebases and coordinated fixes with engineering teams.</li>
+                <li>Automated validation and infrastructure tasks to improve release readiness, reduce manual effort, and increase pipeline reliability.</li>
+              </ul>
+            </article>
+
+            <article class="job">
+              <div class="job-header">
+                <div class="dates">2021 - 2025</div>
+                <div>
+                  <h3 class="job-title">Senior Software Developer</h3>
+                  <div class="company">Apple</div>
+                </div>
+              </div>
+              <ul>
+                <li>Implemented several api to verify the identity of the person who is provisioning the drivers license in their wallet.</li>
+                <li>Implemented a feature to facilitate the certification of the ML models used in detecting liveness scores.</li>
+                <li>Collaborated with cross-functional teams to develop and deliver software solutions that met user requirements and business objectives while implementing drivers license provisioning in apple wallet.</li>
+                <li>Conducted user research and gathered feedback to inform product enhancements and new feature development.</li>
+                <li>Worked closely with product managers to define product roadmaps, prioritize features, and align development efforts with strategic goals.</li>
+                <li>Created KPI metrics and reports which are used by SRE to monitor the events.</li>
+                <li>Setup CICD pipelines using rio.</li>
+                <li>Automated the localization process.</li>
+              </ul>
+            </article>
+
+            <article class="job">
+              <div class="job-header">
+                <div class="dates">2018 - 2021</div>
+                <div>
+                  <h3 class="job-title">Software Developer</h3>
+                  <div class="company">Oracle</div>
+                </div>
+              </div>
+              <ul>
+                <li>Played a key role in lift-and-shift migration work, replacing ZFS backend storage with OCI block storage to improve scalability and performance.</li>
+                <li>Contributed to application migration services for moving OAC and JCS applications from OCI gen1/classic environments to OCI gen2.</li>
+                <li>Conducted end-to-end testing and quality assurance for migration workflows, minimizing downtime and preserving data integrity.</li>
+                <li>Collaborated with cross-functional teams to implement migration functionality, document processes, and support future migration consistency.</li>
+                <li>Maintained migration documentation and knowledge-transfer materials to improve consistency for future cloud migration work.</li>
+                <li>Automated network deployment using Terraform, Jenkins, and Kubernetes, reducing manual effort and human error.</li>
+                <li>Developed a Python Django, HTML, CSS, and ReactJS application to estimate OCI deployment costs.</li>
+                <li>Designed OCI network architectures for use cases including high-availability Oracle Database deployments.</li>
+                <li>Supported Oracle cloud, Autonomous Database, Kubernetes, Docker, networking, and compute POCs, workshops, and product improvement inputs.</li>
+              </ul>
+            </article>
+
+            <article class="job">
+              <div class="job-header">
+                <div class="dates">2016 - 2018</div>
+                <div>
+                  <h3 class="job-title">Software Developer</h3>
+                  <div class="company">CCRC</div>
+                </div>
+              </div>
+              <ul>
+                <li>Developed RESTful web services for multiple spring boot based web application.</li>
+                <li>Developed various RCP plugins in eclipse along with junit test cases.</li>
+                <li>Provided technical support to test, resolve and debug applications.</li>
+                <li>Initiated enhancement of applications using Java and Eclipse technologies to meet client requirements.</li>
+                <li>Created JUnit test coverage for Eclipse RCP enhancements and supported release-quality validation.</li>
+                <li>Worked with a team of 7-8 engineers, communicating progress and delivery issues to the Project Manager.</li>
+                <li>Assisted in product enhancement, advanced schema definitions, and XML transformation.</li>
+                <li>Developed SEO strategy and 38 web pages for an analytical services website, improving search rankings and business orders.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-title">Education</h2>
+          <div class="education-row">
+            <div class="dates">2015 - 2016</div>
+            <div>
+              <p class="degree">Masters in Computer Science</p>
+              <p class="school">University Of Georgia</p>
+              <ul>
+                <li>Classified windows ransomware based on run time behavior using 4 different machine learning algorithms (KNN Naive Bayes SVM and RFC).</li>
+                <li>Performed Features Selection (using mutual information criteria) which resulted in significant increase in accuracy of this algorithms.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="education-row">
+            <div class="dates">2011 - 2015</div>
+            <div>
+              <p class="degree">Bachelors in Computer Science</p>
+              <p class="school">University of Mumbai</p>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </article>
+  </body>
+</html>
