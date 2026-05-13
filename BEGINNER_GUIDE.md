@@ -51,6 +51,31 @@ cd ~/my-visual-resume
 
 Open `resume.html` in a code editor.
 
+Good editor options:
+
+- Cursor: beginner-friendly if you want AI help while editing.
+- Visual Studio Code: a popular free code editor.
+- Sublime Text: lightweight text editor.
+- TextEdit on Mac: works for simple edits, but use plain-text mode.
+
+If you have Cursor installed, open the whole project folder with:
+
+```bash
+cursor /Users/ldmello/visual-resume-template
+```
+
+If you have Visual Studio Code installed, open the folder with:
+
+```bash
+code /Users/ldmello/visual-resume-template
+```
+
+If those commands do not work, open the editor manually, choose `File > Open Folder`, and select:
+
+```text
+/Users/ldmello/visual-resume-template
+```
+
 Look for the visible text inside the HTML, such as:
 
 - Name
@@ -83,6 +108,13 @@ Example:
 
 You can change `Your Name` to your real name, but keep the `<h1>` tags.
 
+After editing, save the file:
+
+- On Mac: press `Command + S`
+- On Windows/Linux: press `Ctrl + S`
+
+Saving is important. The browser and PDF generator will only show the latest changes after the file is saved.
+
 ## Step 3: Preview the Resume in a Browser
 
 From Terminal, run:
@@ -93,7 +125,26 @@ open resume.html
 
 This opens the resume in your browser.
 
-If you make changes in `resume.html`, refresh the browser page to see the update.
+You can also open it with the full path:
+
+```bash
+open /Users/ldmello/visual-resume-template/resume.html
+```
+
+If you specifically want to open it in Google Chrome on Mac:
+
+```bash
+open -a "Google Chrome" /Users/ldmello/visual-resume-template/resume.html
+```
+
+To view new changes:
+
+1. Edit `resume.html`.
+2. Save the file with `Command + S`.
+3. Go back to the browser.
+4. Refresh the page with `Command + R`.
+
+If the browser does not update, make sure you saved the file in the editor first.
 
 ## Step 4: Generate a PDF
 
@@ -120,6 +171,15 @@ You can open it with:
 ```bash
 open resume.pdf
 ```
+
+If you edit the resume again, repeat:
+
+```bash
+npm run pdf
+open resume.pdf
+```
+
+This regenerates the PDF and opens the newest version.
 
 ## Step 5: Check That the PDF Is One Page
 
